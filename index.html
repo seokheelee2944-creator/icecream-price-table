@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>아이스크림 채널별 가격표</title>
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --card: #ffffff;
+    --ink: #111827;
+    --muted: #6b7280;
+    --line: #e5e7eb;
+    --soft: #f3f4f6;
+    --accent: #e11d48;
+    --accent-soft: #fff1f2;
+    --accent-ink: #be123c;
+    --ok: #047857;
+    --ok-soft: #ecfdf5;
+    --warn: #b45309;
+    --warn-soft: #fffbeb;
+    --sticky-bg: #ffffff;
+    --head-bg: #f8fafc;
+    --tag-online-bg: #eff6ff;
+    --tag-online-ink: #1d4ed8;
+    --tag-hyper-bg: #f0fdf4;
+    --tag-hyper-ink: #15803d;
+    --tag-ssm-bg: #fefce8;
+    --tag-ssm-ink: #a16207;
+    --tag-cvs-bg: #f5f3ff;
+    --tag-cvs-ink: #6d28d9;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0d1117;
+      --card: #161b22;
+      --ink: #f3f4f6;
+      --muted: #9ca3af;
+      --line: #2a313c;
+      --soft: #1f2630;
+      --accent: #fb7185;
+      --accent-soft: #3b121e;
+      --accent-ink: #fda4af;
+      --ok: #34d399;
+      --ok-soft: #06281e;
+      --warn: #fbbf24;
+      --warn-soft: #322408;
+      --sticky-bg: #161b22;
+      --head-bg: #1b222c;
+      --tag-online-bg: #172554;
+      --tag-online-ink: #93c5fd;
+      --tag-hyper-bg: #052e16;
+      --tag-hyper-ink: #86efac;
+      --tag-ssm-bg: #422006;
+      --tag-ssm-ink: #fde047;
+      --tag-cvs-bg: #2e1065;
+      --tag-cvs-ink: #c4b5fd;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 16px 14px calc(28px + env(safe-area-inset-bottom));
+  }
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  h1 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .updated {
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .summary-row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .kpi {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 13px 14px;
+    min-width: 0;
+  }
+  .kpi-label {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .kpi-val {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+  .kpi-val.low { color: var(--accent-ink); }
+  .kpi-val.disc { color: var(--ok); }
+  .kpi-sub {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 3px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .tabs {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 2px;
+    min-width: 0;
+  }
+  .tab {
+    flex: 0 0 auto;
+    min-height: 44px;
+    padding: 0 18px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .12s, border-color .12s;
+  }
+  .tab.active {
+    background: var(--ink);
+    color: var(--card);
+    border-color: var(--ink);
+  }
+  .sort-btn {
+    min-height: 32px;
+    padding: 0 11px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .sort-btn.active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+  }
+  .table-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 4px 0 8px;
+  }
+  .table-meta {
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .scroll-hint {
+    font-size: 11px;
+    color: var(--muted);
+    margin: 8px 0 0;
+    text-align: right;
+  }
+  .table-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .table-scroll {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  table {
+    border-collapse: separate;
+    border-spacing: 0;
+    width: 100%;
+    min-width: 820px;
+    font-size: 13.5px;
+  }
+  thead th {
+    position: sticky;
+    top: 0;
+    background: var(--head-bg);
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+    text-align: left;
+    padding: 11px 12px;
+    border-bottom: 1px solid var(--line);
+    white-space: nowrap;
+  }
+  thead th.num, tbody td.num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  tbody td {
+    padding: 12px 12px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: middle;
+    white-space: nowrap;
+  }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr.low-row td { background: var(--accent-soft); }
+  tbody tr.low-row td.sticky-col { background: var(--accent-soft); }
+  th.sticky-col, td.sticky-col {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    background: var(--sticky-bg);
+    box-shadow: 1px 0 0 var(--line);
+  }
+  thead th.sticky-col {
+    z-index: 3;
+    background: var(--head-bg);
+  }
+  .ch-cell {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .cat-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 7px;
+    border-radius: 6px;
+    line-height: 1.2;
+  }
+  .cat-온라인 { background: var(--tag-online-bg); color: var(--tag-online-ink); }
+  .cat-할인점 { background: var(--tag-hyper-bg); color: var(--tag-hyper-ink); }
+  .cat-SSM { background: var(--tag-ssm-bg); color: var(--tag-ssm-ink); }
+  .cat-CVS { background: var(--tag-cvs-bg); color: var(--tag-cvs-ink); }
+  .ch-name {
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .price-main {
+    font-weight: 800;
+    font-size: 14px;
+    color: var(--ink);
+  }
+  .price-main.low { color: var(--accent-ink); }
+  .price-sub {
+    display: block;
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 500;
+  }
+  .diff-neg { color: var(--accent-ink); font-weight: 700; }
+  .diff-pos { color: var(--muted); font-weight: 600; }
+  .diff-zero { color: var(--muted); }
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 5px;
+    margin-left: 5px;
+  }
+  .badge-low { background: var(--accent); color: #fff; }
+  .badge-cap { background: var(--ok-soft); color: var(--ok); }
+  .badge-wait { background: var(--warn-soft); color: var(--warn); }
+  a.btn-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 32px;
+    padding: 0 10px;
+    border-radius: 8px;
+    background: var(--soft);
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    border: 1px solid var(--line);
+  }
+  a.btn-link.low {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .notes {
+    margin-top: 12px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+  .notes strong { color: var(--ink); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>🍦 아이스크림 채널별 가격표</h1>
+    <div class="updated">2026-12-24 02:36 기준 · 앱 캡처 + 공개 웹</div>
+  </header>
+
+  <div class="summary-row" id="kpis"></div>
+
+  <div class="controls">
+    <div class="tabs" id="productTabs">
+      <button class="tab active" data-prod="worldcon">월드콘 바닐라</button>
+      <button class="tab" data-prod="tico">티코 밀크초코</button>
+      <button class="tab" data-prod="weezle">위즐 솔티넛 카페</button>
+    </div>
+  </div>
+
+  <div class="table-toolbar">
+    <span class="table-meta" id="rowCount"></span>
+    <button class="sort-btn" id="sortBtn">할인율 높은 순 ↓</button>
+  </div>
+
+  <div class="table-card">
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th class="sticky-col">구분 · 채널</th>
+            <th class="num" id="unitHeader">개당 단가</th>
+            <th class="num" id="baseHeader">1,400원 대비</th>
+            <th>구성</th>
+            <th class="num">총액 · 배송</th>
+            <th>상태 · 출처</th>
+            <th>바로가기</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="scroll-hint">← 표를 오른쪽으로 밀어 보세요 →</div>
+
+  <div class="notes" id="notes"></div>
+</div>
+
+<script>
+const DATA = {
+  worldcon: {
+    basePrice: 1400,
+    baseLabel: "1,400원 대비",
+    unitHeader: "개당 단가",
+    noteHtml: "<strong>참고:</strong> 기준가 <strong>1,400원</strong>은 롯데마트 제타 단품 기준입니다. 쿠팡·배민 B마트·GS더프레시는 <strong>2026-12-24 01:37~01:51 앱 캡처</strong> 기준이며, 롯데마트 제타 ‘10개 10%↓’ 행사는 <strong>2026.12.17~12.30</strong>(제타플렉스 잠실점). 에누리 24입 갱신일 <strong>2026.12.24</strong>. GS더프레시 선유도역점은 말차 160ml도 <strong>1,400원(50%↓)</strong> 동일.",
+    rows: [
+      { cat:"온라인", ch:"쿠팡", spec:"5입×3개 (15입) 쿠폰 28%↓", total:"14,970원 (무배)", unit:"998원", num:998, low:true, badge:"캡처", status:"01:37 로켓프레시", url:"https://www.coupang.com/np/search?q=%EC%9B%94%EB%93%9C%EC%BD%98" },
+      { cat:"온라인", ch:"쿠팡", spec:"5입×4개 (20입) 쿠폰 28%↓", total:"20,130원 (무배)", unit:"1,007원", num:1007, badge:"캡처", status:"01:37 로켓프레시", url:"" },
+      { cat:"온라인", ch:"쿠팡", spec:"바닐라 24입 (27%↓)", total:"24,260원 (무배)", unit:"1,011원", num:1011, badge:"캡처", status:"01:37 로켓프레시", url:"" },
+      { cat:"온라인", ch:"쿠팡", spec:"5입×5개 (25입) / ×6개 (30입)", total:"25,270 / 30,320원", unit:"1,011원", num:1011, badge:"캡처", status:"01:37 로켓프레시", url:"" },
+      { cat:"온라인", ch:"쿠팡", spec:"5입 / 10입 (18%↓)", total:"5,700 / 11,400원", unit:"1,140원", num:1140, badge:"캡처", status:"01:37 로켓프레시", url:"" },
+      { cat:"온라인", ch:"배민 B마트", spec:"오리지널 4입 (54%↓ 돈워리특가)", total:"4,560원 (배달팁 별도)", unit:"1,140원", num:1140, badge:"캡처", status:"01:38 배민클럽 10% 별도", url:"" },
+      { cat:"온라인", ch:"배민 B마트", spec:"프리미엄(초코) 4입 (36%↓)", total:"7,640원 (배달팁 별도)", unit:"1,910원", num:1910, badge:"캡처", status:"01:38 앱 캡처", url:"" },
+      { cat:"온라인", ch:"G마켓", spec:"24입 (하나카드 최저)", total:"26,180원 (무배)", unit:"1,091원", num:1091, status:"에누리 12/24 갱신", url:"https://price.enuri.com/catalog/30560643" },
+      { cat:"온라인", ch:"G마켓 · 옥션", spec:"24입 일반가", total:"27,180원 (무배)", unit:"1,133원", num:1133, status:"에누리 12/24 갱신", url:"https://price.enuri.com/catalog/30560643" },
+      { cat:"온라인", ch:"11번가", spec:"24입", total:"29,030원 (무배)", unit:"1,210원", num:1210, status:"에누리 12/24 갱신", url:"https://price.enuri.com/catalog/30560643" },
+      { cat:"온라인", ch:"SSG.COM", spec:"신세계라이브 12입 (4%↓)", total:"18,910원 (무배)", unit:"1,576원", num:1576, status:"12/24 직접 조회", url:"" },
+      { cat:"온라인", ch:"롯데ON", spec:"24입", total:"29,840원 (무배)", unit:"1,243원", num:1243, status:"에누리 12/24 갱신", url:"https://price.enuri.com/catalog/30560643" },
+      { cat:"할인점", ch:"롯데마트", spec:"제타 단품 160ml (10개 10%↓)", total:"1,400원", unit:"1,260원", sub:"단품 1,400원", num:1260, status:"12/17~12/30 행사", url:"https://lottemartzetta.com/products/OS8801062623471/details" },
+      { cat:"할인점", ch:"이마트", spec:"SSG 이마트몰 주간배송", total:"-", unit:"확인 대기", num:null, badge:"09:00", status:"주소지별 점포 확인", url:"" },
+      { cat:"SSM", ch:"GS더프레시", spec:"선유도역점 픽업 (50%↓)", total:"1,400원 (정가 2,800)", unit:"1,400원", num:1400, badge:"캡처", status:"01:51 우리동네GS", url:"" },
+      { cat:"SSM", ch:"이마트 에브리데이", spec:"픽업 5입 (다다익선 2개↑)", total:"9,980원 (10입)", unit:"998원", sub:"단독 2,000원", num:998, low:true, status:"12/24 직접 조회", url:"https://emile.emarteveryday.co.kr/product/ProductView?skuCode=2000001518892&strCode=4006" },
+      { cat:"SSM", ch:"롯데슈퍼", spec:"제타 연동 / 참가격 보완", total:"-", unit:"확인 대기", num:null, badge:"09:00", status:"12/4 참가격 최저 990원", url:"https://gapjigi.com/market/goods/worldcon/" },
+      { cat:"CVS", ch:"CU", spec:"단품 정가", total:"2,500원", unit:"2,500원", num:2500, status:"12월 행사 없음", url:"" },
+      { cat:"CVS", ch:"GS25", spec:"단품 정가", total:"2,500원", unit:"2,500원", num:2500, status:"배민 양평현대 1+1 배지", url:"" },
+      { cat:"CVS", ch:"세븐일레븐", spec:"단품 정가", total:"2,500원", unit:"2,500원", num:2500, status:"12월 행사 미노출", url:"" },
+      { cat:"CVS", ch:"이마트24", spec:"단품 정가", total:"2,500원", unit:"2,500원", num:2500, status:"12월 행사 없음", url:"" }
+    ]
+  },
+  tico: {
+    basePrice: 8000,
+    baseLabel: "8,000원 대비",
+    unitHeader: "박스당 단가",
+    noteHtml: "<strong>참고:</strong> 기준가 <strong>8,000원</strong>은 롯데마트 제타·이마트 에브리데이 1박스(15입) 가격입니다. 배민 B마트 <strong>밀크초코 1박스 5,990원(돈워리특가 25%↓ · 낱개 399원)</strong>은 쿠팡 6박스 대량구매(6,120원/박스)보다 저렴합니다. B마트 다크초코·저당 510ml는 각 <strong>6,990원(12%↓)</strong>. 에누리 1박스 갱신일 <strong>2026.12.24</strong>.",
+    rows: [
+      { cat:"온라인", ch:"배민 B마트", spec:"밀크초코 1박스 (돈워리특가 25%↓)", total:"5,990원", unit:"5,990원", sub:"낱개 399원", num:5990, low:true, badge:"캡처", status:"02:12 압도적 최저", url:"" },
+      { cat:"온라인", ch:"쿠팡", spec:"6박스 (34ml×15입×6)", total:"36,720원 (무배)", unit:"6,120원", sub:"낱개 408원", num:6120, badge:"캡처", status:"02:12 로켓프레시", url:"" },
+      { cat:"온라인", ch:"쿠팡", spec:"4박스 / 5박스", total:"25,240 / 31,550원", unit:"6,310원", sub:"낱개 421원", num:6310, badge:"캡처", status:"02:12 로켓프레시", url:"" },
+      { cat:"온라인", ch:"쿠팡", spec:"1~3박스", total:"7,060 / 14,120 / 21,180원", unit:"7,060원", sub:"낱개 471원", num:7060, badge:"캡처", status:"02:12 로켓프레시", url:"" },
+      { cat:"온라인", ch:"SSG.COM", spec:"1박스 (배송 3,000 별도)", total:"10,200원 (상품 7,200)", unit:"10,200원", num:10200, status:"에누리 12/24 갱신", url:"https://price.enuri.com/catalog/10291167" },
+      { cat:"온라인", ch:"11번가", spec:"1박스 (배송 3,000 별도)", total:"10,840원 (상품 7,840)", unit:"10,840원", num:10840, status:"에누리 12/24 갱신", url:"https://price.enuri.com/catalog/10291167" },
+      { cat:"온라인", ch:"롯데ON", spec:"1박스 (배송 3,000 별도)", total:"13,070원 (상품 10,070)", unit:"13,070원", num:13070, status:"에누리 12/24 갱신", url:"https://price.enuri.com/catalog/10291167" },
+      { cat:"온라인", ch:"G마켓", spec:"1박스 (배송 3,000 별도)", total:"13,120원 (상품 10,120)", unit:"13,120원", num:13120, status:"에누리 12/24 갱신", url:"https://price.enuri.com/catalog/10291167" },
+      { cat:"할인점", ch:"롯데마트", spec:"제타 510ml (10ml당 157원)", total:"8,000원", unit:"8,000원", sub:"낱개 533원", num:8000, status:"12/24 공개 페이지", url:"https://lottemartzetta.com/products/OS8801062453672/details" },
+      { cat:"할인점", ch:"이마트", spec:"이마트몰 1박스 (배송 3,000 별도)", total:"10,200원 (상품 7,200)", unit:"10,200원", num:10200, status:"에누리 연동", url:"https://price.enuri.com/catalog/10291167" },
+      { cat:"SSM", ch:"GS더프레시", spec:"앱 전용", total:"-", unit:"캡처 필요", num:null, badge:"대기", status:"앱 캡처 시 반영", url:"" },
+      { cat:"SSM", ch:"이마트 에브리데이", spec:"픽업 510ml (10ml당 157원)", total:"8,000원", unit:"8,000원", sub:"낱개 533원", num:8000, status:"12/24 공개 페이지", url:"https://emile.emarteveryday.co.kr/product/ProductView?skuCode=8801062453672&strCode=4006" },
+      { cat:"SSM", ch:"롯데슈퍼", spec:"제타 연동 / 참가격 보완", total:"-", unit:"확인 대기", num:null, badge:"09:00", status:"추가 확인 예정", url:"" },
+      { cat:"CVS", ch:"CU", spec:"12월 행사 없음", total:"-", unit:"미노출", num:null, status:"저당 26년 2월 2+1 이력", url:"" },
+      { cat:"CVS", ch:"GS25", spec:"12월 행사 미노출", total:"-", unit:"미노출", num:null, status:"-", url:"" },
+      { cat:"CVS", ch:"세븐일레븐", spec:"12월 행사 미노출", total:"-", unit:"미노출", num:null, status:"-", url:"" },
+      { cat:"CVS", ch:"이마트24", spec:"12월 행사 미노출", total:"-", unit:"미노출", num:null, status:"-", url:"" }
+    ]
+  },
+  weezle: {
+    basePrice: 6000,
+    baseLabel: "6,000원 대비",
+    unitHeader: "통당 단가",
+    noteHtml: "<strong>참고:</strong> <strong>위즐 솔티넛 카페 660ml</strong> 기준가는 <strong>6,000원</strong>입니다. 쿠팡·배민 B마트는 <strong>2026-12-24 02:36 사용자 앱 캡처</strong> 기준이며, 쿠팡 6개입(<strong>통당 4,437원 · -26.1%</strong>)이 최저가, B마트 1개 단품(<strong>4,800원 · -20.0%</strong>)이 단품 최저가입니다.",
+    rows: [
+      { cat:"온라인", ch:"쿠팡", spec:"660ml × 6개 (5,780원 절약)", total:"26,620원 (무배)", unit:"4,437원", num:4437, low:true, badge:"캡처", status:"02:36 로켓프레시 최저", url:"https://www.coupang.com/np/search?q=%EC%9C%84%EC%A6%90+%EC%86%94%ED%8B%B0%EB%84%9B+%EC%B9%B4%ED%8E%98" },
+      { cat:"온라인", ch:"쿠팡", spec:"660ml × 3개 (490원 절약)", total:"15,710원 (무배)", unit:"5,237원", num:5237, badge:"캡처", status:"02:36 로켓프레시", url:"" },
+      { cat:"온라인", ch:"쿠팡", spec:"660ml × 1개 / 2개", total:"5,400 / 10,800원", unit:"5,400원", sub:"10ml당 82원", num:5400, badge:"캡처", status:"02:36 로켓프레시", url:"" },
+      { cat:"온라인", ch:"배민 B마트", spec:"단품 660ml (20%↓)", total:"4,800원 (배달팁 별도)", unit:"4,800원", sub:"정가 6,000원", num:4800, low:true, badge:"캡처", status:"02:36 단품 최저", url:"" },
+      { cat:"온라인", ch:"패션플러스", spec:"솔티넛 커피 6입 (쿠폰 5%↓)", total:"29,260원 (무배)", unit:"4,877원", num:4877, status:"12/24 공개 검색", url:"https://www.fashionplus.co.kr/goods/detail/446774030" },
+      { cat:"온라인", ch:"옥션", spec:"솔티넛 카페 한박스 6입", total:"33,600원 (무배)", unit:"5,600원", num:5600, status:"옥션베스트 12/24", url:"https://corners.auction.co.kr/corner/CategoryBest.aspx?Category=64220000" },
+      { cat:"온라인", ch:"G마켓", spec:"단독 최저 미노출 (혼합 구성만)", total:"-", unit:"확인 대기", num:null, badge:"09:00", status:"추가 확인 예정", url:"" },
+      { cat:"온라인", ch:"11번가", spec:"단독 최저 미노출", total:"-", unit:"확인 대기", num:null, badge:"09:00", status:"추가 확인 예정", url:"" },
+      { cat:"온라인", ch:"SSG.COM", spec:"단독 최저 미노출", total:"-", unit:"확인 대기", num:null, badge:"09:00", status:"추가 확인 예정", url:"" },
+      { cat:"온라인", ch:"롯데ON", spec:"단독 최저 미노출", total:"-", unit:"확인 대기", num:null, badge:"09:00", status:"추가 확인 예정", url:"" },
+      { cat:"할인점", ch:"롯데마트", spec:"제타 단독 미노출", total:"-", unit:"확인 대기", num:null, badge:"09:00", status:"타맛 초코밤 5,400원", url:"" },
+      { cat:"할인점", ch:"이마트", spec:"SSG 이마트몰", total:"-", unit:"확인 대기", num:null, badge:"09:00", status:"추가 확인 예정", url:"" },
+      { cat:"SSM", ch:"GS더프레시", spec:"앱 전용", total:"-", unit:"캡처 필요", num:null, badge:"대기", status:"앱 캡처 시 반영", url:"" },
+      { cat:"SSM", ch:"이마트 에브리데이", spec:"660ml 시리즈 기준 (솔티넛 미노출)", total:"7,000원", unit:"확인 대기", sub:"타맛 7,000원", num:null, status:"12/24 리스트 기준", url:"https://emile.emarteveryday.co.kr/product/ProductList?lCode=25000229&mCode=25000231" },
+      { cat:"SSM", ch:"롯데슈퍼", spec:"제타 연동 / 참가격 보완", total:"-", unit:"확인 대기", num:null, badge:"09:00", status:"추가 확인 예정", url:"" },
+      { cat:"CVS", ch:"CU", spec:"12월 행사 미노출", total:"-", unit:"미노출", num:null, status:"-", url:"" },
+      { cat:"CVS", ch:"GS25", spec:"12월 행사 미노출", total:"-", unit:"미노출", num:null, status:"-", url:"" },
+      { cat:"CVS", ch:"세븐일레븐", spec:"12월 행사 미노출", total:"-", unit:"미노출", num:null, status:"-", url:"" },
+      { cat:"CVS", ch:"이마트24", spec:"12월 행사 미노출", total:"-", unit:"미노출", num:null, status:"-", url:"" }
+    ]
+  }
+};
+
+let prod = sessionStorage.getItem("ip_prod");
+if (!DATA[prod]) prod = "worldcon";
+let sortByDiscount = sessionStorage.getItem("ip_sort_disc") === "1";
+
+function formatPct(num, base) {
+  if (num === null) return `<span class="diff-zero">-</span>`;
+  const pct = ((num - base) / base) * 100;
+  if (Math.abs(pct) < 0.05) return `<span class="diff-zero">0%</span>`;
+  if (pct < 0) return `<span class="diff-neg">${pct.toFixed(1)}%</span>`;
+  return `<span class="diff-pos">+${pct.toFixed(1)}%</span>`;
+}
+
+function render() {
+  const d = DATA[prod];
+  document.getElementById("unitHeader").textContent = d.unitHeader;
+  document.getElementById("baseHeader").textContent = d.baseLabel;
+  document.getElementById("notes").innerHTML = d.noteHtml;
+
+  const priced = d.rows.filter(r => r.num !== null);
+  const minRow = priced.reduce((a, b) => a.num <= b.num ? a : b, priced[0]);
+  const discPct = minRow ? (((d.basePrice - minRow.num) / d.basePrice) * 100).toFixed(1) : "0.0";
+  const minChannels = priced.filter(r => r.num === minRow.num).map(r => r.ch).join(" · ");
+
+  document.getElementById("kpis").innerHTML = `
+    <div class="kpi">
+      <div class="kpi-label">최저 단가</div>
+      <div class="kpi-val low">${minRow ? minRow.unit : "-"}</div>
+      <div class="kpi-sub">${minChannels}</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">${d.baseLabel}</div>
+      <div class="kpi-val disc">-${discPct}%</div>
+      <div class="kpi-sub">${d.basePrice.toLocaleString()}원 기준 할인율</div>
+    </div>
+  `;
+
+  let list = [...d.rows];
+  if (sortByDiscount) {
+    list.sort((a, b) => {
+      if (a.num === null && b.num === null) return 0;
+      if (a.num === null) return 1;
+      if (b.num === null) return -1;
+      return a.num - b.num;
+    });
+  }
+
+  document.getElementById("rowCount").textContent = sortByDiscount
+    ? `총 ${list.length}개 · 할인율 높은 순`
+    : `총 ${list.length}개 · 채널 기본 순`;
+
+  const sortBtn = document.getElementById("sortBtn");
+  sortBtn.classList.toggle("active", sortByDiscount);
+  sortBtn.textContent = sortByDiscount ? "기본 순" : "할인율순 ↓";
+
+  document.getElementById("tbody").innerHTML = list.map(r => {
+    const badgeHtml = r.low ? `<span class="badge badge-low">${prod === "worldcon" ? "1천↓" : "최저"}</span>` :
+      r.badge === "캡처" ? `<span class="badge badge-cap">캡처</span>` :
+      r.badge ? `<span class="badge badge-wait">${r.badge}</span>` : "";
+    const linkHtml = r.url ? `<a class="btn-link ${r.low ? "low" : ""}" href="${r.url}" target="_blank" rel="noopener">열기</a>` : `<span style="color:var(--muted);font-size:12px;">-</span>`;
+    return `
+      <tr class="${r.low ? "low-row" : ""}">
+        <td class="sticky-col">
+          <div class="ch-cell">
+            <span class="cat-tag cat-${r.cat}">${r.cat}</span>
+            <span class="ch-name">${r.ch}</span>
+          </div>
+        </td>
+        <td class="num">
+          <span class="price-main ${r.low ? "low" : ""}">${r.unit}</span>${badgeHtml}
+          ${r.sub ? `<span class="price-sub">${r.sub}</span>` : ""}
+        </td>
+        <td class="num">${formatPct(r.num, d.basePrice)}</td>
+        <td>${r.spec}</td>
+        <td class="num">${r.total}</td>
+        <td style="color:var(--muted);font-size:12.5px;">${r.status}</td>
+        <td>${linkHtml}</td>
+      </tr>
+    `;
+  }).join("");
+
+  document.querySelectorAll("#productTabs .tab").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.prod === prod);
+  });
+}
+
+document.getElementById("productTabs").addEventListener("click", e => {
+  const btn = e.target.closest(".tab");
+  if (!btn) return;
+  prod = btn.dataset.prod;
+  sessionStorage.setItem("ip_prod", prod);
+  render();
+});
+document.getElementById("sortBtn").addEventListener("click", () => {
+  sortByDiscount = !sortByDiscount;
+  sessionStorage.setItem("ip_sort_disc", sortByDiscount ? "1" : "0");
+  render();
+});
+render();
+</script>
+</body>
+</html>
