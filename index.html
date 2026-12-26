@@ -330,7 +330,7 @@
 <div class="wrap">
   <header>
     <h1>🍦 아이스크림 채널별 판매 가격</h1>
-    <div class="updated">2026-12-25 09:11 기준 · 공개 웹 직접 조회 + 앱/메일 캡처</div>
+    <div class="updated">2026-12-26 11:04 KST 기준 · [직접 조회] / [가격비교 경유] / [이전 캡처 유지] 분리 표기</div>
   </header>
 
   <div class="summary-row" id="kpis"></div>
@@ -378,30 +378,29 @@ const DATA = {
     basePrice: 1400,
     baseLabel: "1,400원 대비",
     unitHeader: "개당 단가",
-    noteHtml: "<strong>참고:</strong> 기준가 <strong>1,400원</strong>은 롯데마트 제타 단품 기준입니다. 월드콘 공개 웹(제타·에누리·다나와·SSG·이마트에브리데이·편픽)은 <strong>2026-12-25 09:11 직접 조회</strong>, 쿠팡·배민 B마트·GS더프레시는 <strong>12/24 앱/메일 캡처</strong> 기준입니다. 다나와 24입 쿠팡 연동 <strong>NH농협카드 할인 시 960원(23,040원 무배)</strong>. 롯데마트 제타 ‘10개 10%↓’ 행사는 <strong>2026.12.17~12.30</strong>.",
+    noteHtml: "<strong>참고:</strong> 기준가 <strong>1,400원</strong>은 롯데마트 제타 단품 기준입니다. 출처는 <strong>[직접 조회]</strong>(제타·SSG·이마트에브리데이·편픽 2026-12-26 11:02~11:04 KST), <strong>[가격비교 경유 · 원본 미확인]</strong>(다나와·에누리 12/26 갱신), <strong>[이전 캡처 유지]</strong>(쿠팡·배민 B마트·GS더프레시 12/24 캡처)로 구분했습니다. 전일 다나와에 보였던 <strong>쿠팡 24입 NH농협카드 23,040원(960원/개)</strong> 할인은 오늘 미노출입니다. 롯데마트 제타 ‘10개 10%↓’ 행사는 <strong>2026.12.17~12.30</strong>.",
     rows: [
-      { cat:"온라인", ch:"쿠팡", spec:"24입 (다나와 연동 · NH농협카드)", total:"23,040원 (무배)", unit:"960원", sub:"일반 1,011원", num:960, low:true, badge:"카드", status:"12/25 다나와 갱신", url:"https://prod.danawa.com/info/?pcode=111244845" },
-      { cat:"온라인", ch:"쿠팡", spec:"5입×3개 (15입) 쿠폰 28%↓", total:"14,970원 (무배)", unit:"998원", num:998, low:true, badge:"캡처", status:"12/24 로켓프레시", url:"https://www.coupang.com/np/search?q=%EC%9B%94%EB%93%9C%EC%BD%98" },
-      { cat:"온라인", ch:"쿠팡", spec:"5입×4개 (20입) 쿠폰 28%↓", total:"20,130원 (무배)", unit:"1,007원", num:1007, badge:"캡처", status:"12/24 로켓프레시", url:"" },
-      { cat:"온라인", ch:"쿠팡", spec:"바닐라 24입 (27%↓)", total:"24,260원 (무배)", unit:"1,011원", num:1011, badge:"캡처", status:"12/25 다나와 동일", url:"https://prod.danawa.com/info/?pcode=111244845" },
-      { cat:"온라인", ch:"쿠팡", spec:"5입×5개 (25입) / ×6개 (30입)", total:"25,270 / 30,320원", unit:"1,011원", num:1011, badge:"캡처", status:"12/24 로켓프레시", url:"" },
-      { cat:"온라인", ch:"쿠팡", spec:"5입 / 10입 (18%↓)", total:"5,700 / 11,400원", unit:"1,140원", num:1140, badge:"캡처", status:"12/24 로켓프레시", url:"" },
-      { cat:"온라인", ch:"배민 B마트", spec:"오리지널 4입 (54%↓ 돈워리특가)", total:"4,560원 (배달팁 별도)", unit:"1,140원", num:1140, badge:"캡처", status:"12/24 메일 캡처", url:"" },
-      { cat:"온라인", ch:"배민 B마트", spec:"프리미엄(초코) 4입 (36%↓)", total:"7,640원 (배달팁 별도)", unit:"1,910원", num:1910, badge:"캡처", status:"12/24 앱 캡처", url:"" },
-      { cat:"온라인", ch:"G마켓", spec:"24입 무배 (하나카드 최저)", total:"26,800원 (무배)", unit:"1,117원", sub:"일반 1,158원", num:1117, status:"에누리 12/25 갱신", url:"https://price.enuri.com/catalog/30560643" },
-      { cat:"온라인", ch:"옥션", spec:"24입 무배 최저", total:"27,790원 (무배)", unit:"1,158원", num:1158, status:"에누리 12/25 갱신", url:"https://price.enuri.com/catalog/30560643" },
-      { cat:"온라인", ch:"11번가", spec:"24입", total:"29,030원 (무배)", unit:"1,210원", num:1210, status:"에누리 12/25 갱신", url:"https://price.enuri.com/catalog/30560643" },
-      { cat:"온라인", ch:"SSG.COM", spec:"신세계라이브 12입 (4%↓)", total:"18,910원 (무배)", unit:"1,576원", num:1576, status:"12/25 직접 조회", url:"https://www.ssg.com/search.ssg?query=%EC%9B%94%EB%93%9C%EC%BD%98+%EB%B0%94%EB%8B%90%EB%9D%BC+160ml" },
-      { cat:"온라인", ch:"롯데ON", spec:"24입", total:"29,840원 (무배)", unit:"1,243원", num:1243, status:"에누리 12/25 갱신", url:"https://price.enuri.com/catalog/30560643" },
-      { cat:"할인점", ch:"롯데마트", spec:"제타 단품 160ml (10개 10%↓)", total:"1,400원", unit:"1,260원", sub:"단품 1,400원", num:1260, status:"12/17~12/30 행사", url:"https://lottemartzetta.com/products/OS8801062623471/details" },
-      { cat:"할인점", ch:"이마트", spec:"SSG 이마트몰 주간배송", total:"-", unit:"확인 대기", num:null, badge:"대기", status:"미노출", url:"" },
-      { cat:"SSM", ch:"GS더프레시", spec:"선유도역점 픽업 (50%↓)", total:"1,400원 (정가 2,800)", unit:"1,400원", num:1400, badge:"캡처", status:"12/24 우리동네GS", url:"" },
-      { cat:"SSM", ch:"이마트 에브리데이", spec:"픽업 5입 (40%↓ 구매 가능)", total:"6,000원 (5입)", unit:"1,200원", sub:"정가 2,000원", num:1200, status:"12/25 재고 회복", url:"https://emile.emarteveryday.co.kr/product/ProductView?skuCode=2000001518892&strCode=4006" },
+      { cat:"온라인", ch:"쿠팡", spec:"5입×3개 (15입) 쿠폰 28%↓", total:"14,970원 (무배)", unit:"998원", num:998, low:true, badge:"캡처", status:"[이전 캡처 유지] 12/24 01:37 앱", url:"https://www.coupang.com/np/search?q=%EC%9B%94%EB%93%9C%EC%BD%98" },
+      { cat:"온라인", ch:"쿠팡", spec:"5입×4개 (20입) 쿠폰 28%↓", total:"20,130원 (무배)", unit:"1,007원", num:1007, badge:"캡처", status:"[이전 캡처 유지] 12/24 01:37 앱", url:"" },
+      { cat:"온라인", ch:"쿠팡", spec:"바닐라 24입 (다나와 연동)", total:"24,260원 (무배)", unit:"1,011원", num:1011, badge:"경유", status:"[가격비교 경유] 다나와 12/26", url:"https://prod.danawa.com/info/?pcode=111244845" },
+      { cat:"온라인", ch:"쿠팡", spec:"5입×5개 (25입) / ×6개 (30입)", total:"25,270 / 30,320원", unit:"1,011원", num:1011, badge:"캡처", status:"[이전 캡처 유지] 12/24 01:37 앱", url:"" },
+      { cat:"온라인", ch:"쿠팡", spec:"5입 / 10입 (18%↓)", total:"5,700 / 11,400원", unit:"1,140원", num:1140, badge:"캡처", status:"[이전 캡처 유지] 12/24 01:37 앱", url:"" },
+      { cat:"온라인", ch:"배민 B마트", spec:"오리지널 4입 (54%↓ 돈워리특가)", total:"4,560원 (배달팁 별도)", unit:"1,140원", num:1140, badge:"캡처", status:"[이전 캡처 유지] 12/24 09:46 메일", url:"" },
+      { cat:"온라인", ch:"배민 B마트", spec:"프리미엄(초코) 4입 (36%↓)", total:"7,640원 (배달팁 별도)", unit:"1,910원", num:1910, badge:"캡처", status:"[이전 캡처 유지] 12/24 앱", url:"" },
+      { cat:"온라인", ch:"G마켓", spec:"24입 무배 최저 (유배 26,930+3천)", total:"27,800원 (무배)", unit:"1,158원", sub:"유배 1,247원", num:1158, status:"[가격비교 경유] 에누리 12/26", url:"https://price.enuri.com/catalog/30560643" },
+      { cat:"온라인", ch:"옥션", spec:"24입 무배 최저", total:"27,790원 (무배)", unit:"1,158원", num:1158, status:"[가격비교 경유] 에누리 12/26", url:"https://price.enuri.com/catalog/30560643" },
+      { cat:"온라인", ch:"11번가", spec:"24입", total:"29,030원 (무배)", unit:"1,210원", num:1210, status:"[가격비교 경유] 에누리 12/26", url:"https://price.enuri.com/catalog/30560643" },
+      { cat:"온라인", ch:"SSG.COM", spec:"신세계라이브 12입 (4%↓)", total:"18,910원 (무배)", unit:"1,576원", num:1576, status:"[직접 조회] 12/26 11:03", url:"https://www.ssg.com/search.ssg?query=%EC%9B%94%EB%93%9C%EC%BD%98+%EB%B0%94%EB%8B%90%EB%9D%BC+160ml" },
+      { cat:"온라인", ch:"롯데ON", spec:"24입 (롯데카드 29,660원)", total:"29,840원 (무배)", unit:"1,243원", sub:"카드 1,236원", num:1243, status:"[가격비교 경유] 에누리 12/26", url:"https://price.enuri.com/catalog/30560643" },
+      { cat:"할인점", ch:"롯데마트", spec:"제타 단품 160ml (10개 10%↓)", total:"1,400원", unit:"1,260원", sub:"단품 1,400원", num:1260, status:"[직접 조회] 12/17~12/30 행사", url:"https://lottemartzetta.com/products/OS8801062623471/details" },
+      { cat:"할인점", ch:"이마트", spec:"SSG 이마트몰 주간배송", total:"-", unit:"확인 대기", num:null, badge:"대기", status:"[직접 조회] 미노출", url:"" },
+      { cat:"SSM", ch:"GS더프레시", spec:"선유도역점 픽업 (50%↓)", total:"1,400원 (정가 2,800)", unit:"1,400원", num:1400, badge:"캡처", status:"[이전 캡처 유지] 12/24 01:51 앱", url:"" },
+      { cat:"SSM", ch:"이마트 에브리데이", spec:"픽업 5입 (40%↓ 구매 가능)", total:"6,000원 (5입)", unit:"1,200원", sub:"정가 2,000원", num:1200, status:"[직접 조회] 12/26 11:03", url:"https://emile.emarteveryday.co.kr/product/ProductView?skuCode=2000001518892&strCode=4006" },
       { cat:"SSM", ch:"롯데슈퍼", spec:"제타 연동 / 참가격 보완", total:"-", unit:"확인 대기", num:null, badge:"대기", status:"12/4 참가격 최저 990원", url:"https://gapjigi.com/market/goods/worldcon/" },
-      { cat:"CVS", ch:"CU", spec:"단품 정가", total:"2,500원", unit:"2,500원", num:2500, status:"12월 행사 없음", url:"https://convpick.kr/icecream/world-cone" },
-      { cat:"CVS", ch:"GS25", spec:"단품 정가", total:"2,500원", unit:"2,500원", num:2500, status:"12월 행사 없음", url:"https://convpick.kr/icecream/world-cone" },
-      { cat:"CVS", ch:"세븐일레븐", spec:"단품 정가", total:"2,500원", unit:"2,500원", num:2500, status:"12월 행사 미노출", url:"https://convpick.kr/icecream/world-cone" },
-      { cat:"CVS", ch:"이마트24", spec:"단품 정가", total:"2,500원", unit:"2,500원", num:2500, status:"12월 행사 없음", url:"https://convpick.kr/icecream/world-cone" }
+      { cat:"CVS", ch:"CU", spec:"단품 정가", total:"2,500원", unit:"2,500원", num:2500, status:"[직접 조회] 12월 행사 없음", url:"https://convpick.kr/icecream/world-cone" },
+      { cat:"CVS", ch:"GS25", spec:"단품 정가", total:"2,500원", unit:"2,500원", num:2500, status:"[직접 조회] 12월 행사 없음", url:"https://convpick.kr/icecream/world-cone" },
+      { cat:"CVS", ch:"세븐일레븐", spec:"단품 정가", total:"2,500원", unit:"2,500원", num:2500, status:"[직접 조회] 12월 행사 미노출", url:"https://convpick.kr/icecream/world-cone" },
+      { cat:"CVS", ch:"이마트24", spec:"단품 정가", total:"2,500원", unit:"2,500원", num:2500, status:"[직접 조회] 12월 행사 없음", url:"https://convpick.kr/icecream/world-cone" }
     ]
   },
   tico: {
