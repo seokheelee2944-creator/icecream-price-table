@@ -449,7 +449,7 @@
 <div class="wrap">
   <header>
     <h1>🍦 아이스크림 채널별 가격</h1>
-    <div class="updated">2026-12-28 14:48 KST 기준 · 자동 조회 가능 채널만 표시 (직접 조회 · 가격비교 경유)</div>
+    <div class="updated">2026-12-28 18:16 KST 기준 · 쿠팡 3행(캡처 2 · 다나와 1) · 배민 B마트 포함 · 자동 조회 공개 채널</div>
   </header>
 
   <div class="summary-row" id="kpis"></div>
@@ -522,14 +522,19 @@ const DATA = {
     basePrice: 1400,
     baseLabel: "1,400원 대비",
     unitHeader: "개당 단가",
-    noteHtml: "<strong>기준 안내:</strong> 기준가 <strong>1,400원</strong>은 롯데마트 제타 단품 기준이며, <strong>자동 조회 가능한 공개 웹 채널만</strong> 표시합니다. <strong>직접 조회</strong>(롯데마트 제타 · 이마트 에브리데이 · 굿아이스크림 · 핫아이스크림 · 편픽), <strong>가격비교 경유</strong>(에누리 12/28), <strong>직전 조회 유지</strong>(SSG.COM 12/27 · 접속 오류). 핫아이스크림은 배송비 3,500원 별도, 굿아이스크림은 2만 원 이상 무료배송. 롯데마트 제타 ‘10개 10%↓’ 행사는 <strong>2026.12.17~12.30</strong>.",
+    noteHtml: "<strong>기준 안내:</strong> 기준가 <strong>1,400원</strong>은 롯데마트 제타 단품 기준입니다. 쿠팡은 <strong>5입 멀티 캡처 · 일반 24입 캡처 · 다나와 경유 24입</strong> 3행으로 표시하며, 핵심 채널인 <strong>배민 B마트</strong>도 함께 유지합니다. 직접 조회(롯데마트 제타 · 이마트 에브리데이 · 굿아이스크림 · 핫아이스크림 · 편픽), 가격비교 경유(에누리 12/28 · 다나와 12/25), 직전 조회 유지(SSG.COM 12/27 · 접속 오류). 핫아이스크림 배송비 3,500원 별도 · 굿아이스크림 2만 원↑ 무배. 롯데마트 제타 ‘10개 10%↓’ 행사는 <strong>2026.12.17~12.30</strong>.",
     rows: [
+      { cat:"온라인", ch:"쿠팡", spec:"5입 멀티 (5입×3개 · 15입 쿠폰 28%↓)", total:"14,970원 (무배)", unit:"998원", num:998, low:true, status:"12/28 앱", url:"https://www.coupang.com/np/search?q=%EC%9B%94%EB%93%9C%EC%BD%98" },
+      { cat:"온라인", ch:"쿠팡", spec:"일반 대용량 (바닐라 24입 · 27%↓)", total:"24,260원 (무배)", unit:"1,011원", num:1011, status:"12/28 앱", url:"https://www.coupang.com/np/search?q=%EC%9B%94%EB%93%9C%EC%BD%98+%EB%B0%94%EB%8B%90%EB%9D%BC+24%EC%9E%85" },
+      { cat:"온라인", ch:"쿠팡", spec:"다나와 경유 (바닐라 24입)", total:"24,260원 (무배)", unit:"1,011원", num:1011, status:"다나와 12/25", url:"https://prod.danawa.com/info/?pcode=111244845" },
+      { cat:"온라인", ch:"배민 B마트", spec:"오리지널 4입 (54%↓ 돈워리특가)", total:"4,560원 (배달팁 별도)", unit:"1,140원", num:1140, status:"12/24 앱", url:"" },
+      { cat:"온라인", ch:"배민 B마트", spec:"프리미엄(초코) 4입 (36%↓)", total:"7,640원 (배달팁 별도)", unit:"1,910원", num:1910, status:"12/24 앱", url:"" },
       { cat:"온라인", ch:"G마켓", spec:"24입 무배 최저 (유배 26,930+3천)", total:"27,800원 (무배)", unit:"1,158원", sub:"유배 1,247원", num:1158, status:"에누리 12/28", url:"https://price.enuri.com/catalog/30560643" },
       { cat:"온라인", ch:"옥션", spec:"24입 무배 최저", total:"27,790원 (무배)", unit:"1,158원", num:1158, status:"에누리 12/28", url:"https://price.enuri.com/catalog/30560643" },
       { cat:"온라인", ch:"11번가", spec:"24입", total:"29,030원 (무배)", unit:"1,210원", num:1210, status:"에누리 12/28", url:"https://price.enuri.com/catalog/30560643" },
       { cat:"온라인", ch:"SSG.COM", spec:"신세계라이브 12입 (4%↓)", total:"18,910원 (무배)", unit:"1,576원", num:1576, status:"직접 조회 12/27", url:"https://www.ssg.com/search.ssg?query=%EC%9B%94%EB%93%9C%EC%BD%98+%EB%B0%94%EB%8B%90%EB%9D%BC+160ml" },
       { cat:"온라인", ch:"롯데ON", spec:"24입 (롯데카드 29,660원)", total:"29,840원 (무배)", unit:"1,243원", sub:"카드 1,236원", num:1243, status:"에누리 12/28", url:"https://price.enuri.com/catalog/30560643" },
-      { cat:"시판-온라인", ch:"굿아이스크림", spec:"바닐라 24개 (2만원↑ 무배)", total:"24,900원 (무배)", unit:"1,038원", sub:"12개 1,383원", num:1038, low:true, status:"직접 조회 12/28", url:"https://m.g-ice.co.kr/product/detail.html?product_no=1549&cate_no=67&display_group=1" },
+      { cat:"시판-온라인", ch:"굿아이스크림", spec:"바닐라 24개 (2만원↑ 무배)", total:"24,900원 (무배)", unit:"1,038원", sub:"12개 1,383원", num:1038, status:"직접 조회 12/28", url:"https://m.g-ice.co.kr/product/detail.html?product_no=1549&cate_no=67&display_group=1" },
       { cat:"시판-온라인", ch:"핫아이스크림", spec:"12개 (배송비 3,500원 별도)", total:"14,400원 (+3,500원)", unit:"1,200원", sub:"배비포함 1,492원", num:1200, status:"직접 조회 12/28", url:"https://smartstore.naver.com/hoticecream/search?q=%EC%9B%94%EB%93%9C%EC%BD%98" },
       { cat:"할인점", ch:"롯데마트", spec:"제타 단품 160ml (10개 10%↓)", total:"1,400원", unit:"1,260원", sub:"단품 1,400원", num:1260, status:"직접 조회 12/28", url:"https://lottemartzetta.com/products/OS8801062623471/details" },
       { cat:"SSM", ch:"이마트 에브리데이", spec:"픽업 5입 (40%↓ 구매 가능)", total:"6,000원 (5입)", unit:"1,200원", sub:"정가 2,000원", num:1200, status:"직접 조회 12/28", url:"https://emile.emarteveryday.co.kr/product/ProductView?skuCode=2000001518892&strCode=4006" },
@@ -543,13 +548,16 @@ const DATA = {
     basePrice: 8000,
     baseLabel: "8,000원 대비",
     unitHeader: "박스당 단가",
-    noteHtml: "<strong>기준 안내:</strong> 기준가 <strong>8,000원</strong>은 롯데마트 제타·이마트 에브리데이 1박스(15입) 기준이며, <strong>티코 밀크초코</strong> 단일 SKU(저당 제외)의 <strong>자동 조회 가능한 공개 웹 채널만</strong> 표시합니다. 핫아이스크림은 배송비 3,500원 별도, 에누리 1박스 갱신일은 <strong>2026.12.24</strong>.",
+    noteHtml: "<strong>기준 안내:</strong> 기준가 <strong>8,000원</strong>은 롯데마트 제타·이마트 에브리데이 1박스(15입) 기준입니다. <strong>티코 밀크초코</strong> 단일 SKU(저당 제외)이며, 쿠팡(6박스 · 1박스) · 배민 B마트(1박스)를 포함합니다. 핫아이스크림 배송비 3,500원 별도 · 에누리 1박스 갱신일 <strong>2026.12.24</strong>.",
     rows: [
+      { cat:"온라인", ch:"배민 B마트", spec:"밀크초코 1박스 (돈워리특가 25%↓)", total:"5,990원", unit:"5,990원", sub:"낱개 399원", num:5990, low:true, status:"12/24 앱", url:"" },
+      { cat:"온라인", ch:"쿠팡", spec:"6박스 (34ml×15입×6 · 23%↓)", total:"36,720원 (무배)", unit:"6,120원", sub:"낱개 408원", num:6120, status:"12/28 앱", url:"" },
+      { cat:"온라인", ch:"쿠팡", spec:"1박스 (34ml×15입 · 11%↓)", total:"7,060원 (무배)", unit:"7,060원", sub:"낱개 471원", num:7060, status:"12/28 앱", url:"" },
       { cat:"온라인", ch:"SSG.COM", spec:"1박스 (배송 3,000 별도)", total:"10,200원 (상품 7,200)", unit:"10,200원", num:10200, status:"에누리 12/24", url:"https://price.enuri.com/catalog/10291167" },
       { cat:"온라인", ch:"11번가", spec:"1박스 (배송 3,000 별도)", total:"10,840원 (상품 7,840)", unit:"10,840원", num:10840, status:"에누리 12/24", url:"https://price.enuri.com/catalog/10291167" },
       { cat:"온라인", ch:"롯데ON", spec:"1박스 (배송 3,000 별도)", total:"13,070원 (상품 10,070)", unit:"13,070원", num:13070, status:"에누리 12/24", url:"https://price.enuri.com/catalog/10291167" },
       { cat:"온라인", ch:"G마켓", spec:"1박스 (배송 3,000 별도)", total:"13,120원 (상품 10,120)", unit:"13,120원", num:13120, status:"에누리 12/24", url:"https://price.enuri.com/catalog/10291167" },
-      { cat:"시판-온라인", ch:"핫아이스크림", spec:"밀크초코 3개 (배송비 3,500원 별도)", total:"20,400원 (+3,500원)", unit:"6,800원", sub:"낱개 453원", num:6800, low:true, status:"직접 조회 12/28", url:"https://smartstore.naver.com/hoticecream/search?q=%ED%8B%B0%EC%BD%94" },
+      { cat:"시판-온라인", ch:"핫아이스크림", spec:"밀크초코 3개 (배송비 3,500원 별도)", total:"20,400원 (+3,500원)", unit:"6,800원", sub:"낱개 453원", num:6800, status:"직접 조회 12/28", url:"https://smartstore.naver.com/hoticecream/search?q=%ED%8B%B0%EC%BD%94" },
       { cat:"할인점", ch:"롯데마트", spec:"제타 510ml (10ml당 157원)", total:"8,000원", unit:"8,000원", sub:"낱개 533원", num:8000, status:"직접 조회 12/24", url:"https://lottemartzetta.com/products/OS8801062453672/details" },
       { cat:"할인점", ch:"이마트", spec:"이마트몰 1박스 (배송 3,000 별도)", total:"10,200원 (상품 7,200)", unit:"10,200원", num:10200, status:"에누리 12/24", url:"https://price.enuri.com/catalog/10291167" },
       { cat:"SSM", ch:"이마트 에브리데이", spec:"픽업 510ml (10ml당 157원)", total:"8,000원", unit:"8,000원", sub:"낱개 533원", num:8000, status:"직접 조회 12/24", url:"https://emile.emarteveryday.co.kr/product/ProductView?skuCode=8801062453672&strCode=4006" }
@@ -559,9 +567,12 @@ const DATA = {
     basePrice: 6000,
     baseLabel: "6,000원 대비",
     unitHeader: "통당 단가",
-    noteHtml: "<strong>기준 안내:</strong> <strong>위즐 솔티넛 카페 660ml</strong> 단일 SKU(기준가 <strong>6,000원</strong>)의 <strong>자동 조회 가능한 공개 웹 채널만</strong> 표시합니다. 핫아이스크림은 배송비 3,500원 별도, 굿아이스크림은 2만 원 이상 무료배송.",
+    noteHtml: "<strong>기준 안내:</strong> <strong>위즐 솔티넛 카페 660ml</strong> 단일 SKU(기준가 <strong>6,000원</strong>)이며, 쿠팡(6개 · 1개) · 배민 B마트(단품)를 포함합니다. 핫아이스크림 배송비 3,500원 별도 · 굿아이스크림 2만 원↑ 무배.",
     rows: [
-      { cat:"온라인", ch:"패션플러스", spec:"솔티넛 커피 6입 (쿠폰 5%↓)", total:"29,260원 (무배)", unit:"4,877원", num:4877, low:true, status:"공개 검색 12/24", url:"https://www.fashionplus.co.kr/goods/detail/446774030" },
+      { cat:"온라인", ch:"쿠팡", spec:"[솔티넛 카페] 660ml × 6개 (5,780원 절약)", total:"26,620원 (무배)", unit:"4,437원", num:4437, low:true, status:"12/24 앱", url:"https://www.coupang.com/np/search?q=%EC%9C%84%EC%A6%90+%EC%86%94%ED%8B%B0%EB%84%9B+%EC%B9%B4%ED%8E%98" },
+      { cat:"온라인", ch:"쿠팡", spec:"[솔티넛 카페] 660ml × 1개", total:"5,400원 (1.5만↑ 무배)", unit:"5,400원", sub:"10ml당 82원", num:5400, status:"12/24 앱", url:"" },
+      { cat:"온라인", ch:"배민 B마트", spec:"[솔티넛 카페] 단품 660ml (20%↓)", total:"4,800원 (배달팁 별도)", unit:"4,800원", sub:"정가 6,000원", num:4800, status:"12/24 앱", url:"" },
+      { cat:"온라인", ch:"패션플러스", spec:"솔티넛 커피 6입 (쿠폰 5%↓)", total:"29,260원 (무배)", unit:"4,877원", num:4877, status:"공개 검색 12/24", url:"https://www.fashionplus.co.kr/goods/detail/446774030" },
       { cat:"온라인", ch:"옥션", spec:"솔티넛 카페 한박스 6입", total:"33,600원 (무배)", unit:"5,600원", num:5600, status:"옥션베스트 12/24", url:"https://corners.auction.co.kr/corner/CategoryBest.aspx?Category=64220000" },
       { cat:"시판-온라인", ch:"굿아이스크림", spec:"[솔티넛 카페] 6개 한박스 (무배)", total:"30,600원 (무배)", unit:"5,100원", num:5100, status:"직접 조회 12/28", url:"https://m.g-ice.co.kr/product/search.html?banner_action=&keyword=%EC%9C%84%EC%A6%90" },
       { cat:"시판-온라인", ch:"핫아이스크림", spec:"[솔티넛 카페] 3개 (배송비 3,500원 별도)", total:"16,800원 (+3,500원)", unit:"5,600원", sub:"배비포함 6,767원", num:5600, status:"직접 조회 12/28", url:"https://smartstore.naver.com/hoticecream/search?q=%EC%9C%84%EC%A6%90" }
@@ -576,21 +587,21 @@ const HISTORY = {
     { date:"12/25", min:960, avg:1264, note:"쿠팡 24입 NH농협카드(다나와 경유 960원)" },
     { date:"12/26", min:998, avg:1272, note:"쿠팡 15입(998원) · NH카드 할인 미노출" },
     { date:"12/27", min:998, avg:1272, note:"쿠팡 15입(998원) · SSG 북중미 쿠폰 해제" },
-    { date:"12/28", min:1038, avg:1227, note:"굿아이스크림 24개(1,038원) · 자동 조회 채널 기준" }
+    { date:"12/28", min:998, avg:1222, note:"쿠팡 15입(998원) · 쿠팡 3행/배민/시판-온라인 반영" }
   ],
   tico: [
     { date:"12/24", min:5990, avg:9260, note:"배민 B마트 밀크초코 1박스(5,990원)" },
     { date:"12/25", min:5990, avg:9260, note:"배민 B마트 12/24 캡처 유지(5,990원)" },
     { date:"12/26", min:5990, avg:9260, note:"배민 B마트 12/24 캡처 유지(5,990원)" },
     { date:"12/27", min:5990, avg:9260, note:"배민 B마트 12/24 캡처 유지(5,990원)" },
-    { date:"12/28", min:6800, avg:10029, note:"핫아이스크림 3개(6,800원) · 자동 조회 채널 기준" }
+    { date:"12/28", min:5990, avg:9036, note:"배민(5,990원) · 쿠팡 6박스(6,120원) · 핫아이스크림(6,800원)" }
   ],
   weezle: [
     { date:"12/24", min:4437, avg:5023, note:"쿠팡 솔티넛 카페 6개(4,437원/통)" },
     { date:"12/25", min:4437, avg:5023, note:"쿠팡 12/24 캡처 유지(4,437원/통)" },
     { date:"12/26", min:4437, avg:5023, note:"쿠팡 12/24 캡처 유지(4,437원/통)" },
     { date:"12/27", min:4437, avg:5023, note:"쿠팡 12/24 캡처 유지(4,437원/통)" },
-    { date:"12/28", min:4877, avg:5294, note:"패션플러스 6입(4,877원) · 자동 조회 채널 기준" }
+    { date:"12/28", min:4437, avg:5116, note:"쿠팡 6개(4,437원) · 시판-온라인(굿 5,100 · 핫 5,600)" }
   ]
 };
 
