@@ -330,7 +330,7 @@
 <div class="wrap">
   <header>
     <h1>🍦 아이스크림 채널별 판매 가격</h1>
-    <div class="updated">2026-12-27 11:09 KST 기준 · [직접 조회] / [가격비교 경유] / [이전 캡처 유지] 분리 표기</div>
+    <div class="updated">2026-12-28 10:16 KST 기준 · [메일 캡처 12/28 쿠팡] 반영 · [직접 조회] / [가격비교 경유] / [이전 캡처 유지] 분리 표기</div>
   </header>
 
   <div class="summary-row" id="kpis"></div>
@@ -378,11 +378,11 @@ const DATA = {
     basePrice: 1400,
     baseLabel: "1,400원 대비",
     unitHeader: "개당 단가",
-    noteHtml: "<strong>참고:</strong> 기준가 <strong>1,400원</strong>은 롯데마트 제타 단품 기준입니다. 출처는 <strong>[직접 조회]</strong>(제타·SSG·이마트에브리데이·편픽 2026-12-27 11:08~11:09 KST), <strong>[가격비교 경유 · 원본 미확인]</strong>(에누리 12/27 · 다나와 24입 12/25 · 10입 12/18 갱신), <strong>[이전 캡처 유지]</strong>(쿠팡·배민 B마트·GS더프레시 12/24 캡처)로 구분했습니다. SSG.COM <strong>북중미 이벤트 24입</strong>은 전일 쿠폰가(33,120원) 대신 <strong>36,800원</strong>으로 표시됩니다. 롯데마트 제타 ‘10개 10%↓’ 행사는 <strong>2026.12.17~12.30</strong>.",
+    noteHtml: "<strong>참고:</strong> 기준가 <strong>1,400원</strong>은 롯데마트 제타 단품 기준입니다. 출처는 <strong>[메일 캡처]</strong>(쿠팡 2026-12-28 10:13 앱), <strong>[직접 조회]</strong>(제타·SSG·이마트에브리데이·편픽 12/27 11:08~11:09 KST), <strong>[가격비교 경유 · 원본 미확인]</strong>(에누리 12/27 · 다나와 24입 12/25 · 10입 12/18 갱신), <strong>[이전 캡처 유지]</strong>(쿠팡 25·30입·5·10입, 배민 B마트·GS더프레시 12/24 캡처)로 구분했습니다. SSG.COM <strong>북중미 이벤트 24입</strong>은 전일 쿠폰가(33,120원) 대신 <strong>36,800원</strong>으로 표시됩니다. 롯데마트 제타 ‘10개 10%↓’ 행사는 <strong>2026.12.17~12.30</strong>.",
     rows: [
-      { cat:"온라인", ch:"쿠팡", spec:"5입×3개 (15입) 쿠폰 28%↓", total:"14,970원 (무배)", unit:"998원", num:998, low:true, badge:"캡처", status:"[이전 캡처 유지] 12/24 01:37 앱", url:"https://www.coupang.com/np/search?q=%EC%9B%94%EB%93%9C%EC%BD%98" },
-      { cat:"온라인", ch:"쿠팡", spec:"5입×4개 (20입) 쿠폰 28%↓", total:"20,130원 (무배)", unit:"1,007원", num:1007, badge:"캡처", status:"[이전 캡처 유지] 12/24 01:37 앱", url:"" },
-      { cat:"온라인", ch:"쿠팡", spec:"바닐라 24입 (다나와 연동)", total:"24,260원 (무배)", unit:"1,011원", num:1011, badge:"경유", status:"[가격비교 경유] 다나와 12/25", url:"https://prod.danawa.com/info/?pcode=111244845" },
+      { cat:"온라인", ch:"쿠팡", spec:"5입×3개 (15입) 쿠폰 28%↓", total:"14,970원 (무배)", unit:"998원", num:998, low:true, badge:"캡처", status:"[메일 캡처] 12/28 10:13 앱", url:"https://www.coupang.com/np/search?q=%EC%9B%94%EB%93%9C%EC%BD%98" },
+      { cat:"온라인", ch:"쿠팡", spec:"5입×4개 (20입) 쿠폰 28%↓", total:"20,130원 (무배)", unit:"1,007원", num:1007, badge:"캡처", status:"[메일 캡처] 12/28 10:13 앱", url:"" },
+      { cat:"온라인", ch:"쿠팡", spec:"바닐라 24입 (27%↓ 로켓프레시)", total:"24,260원 (무배)", unit:"1,011원", num:1011, badge:"캡처", status:"[메일 캡처] 12/28 10:13 앱", url:"https://prod.danawa.com/info/?pcode=111244845" },
       { cat:"온라인", ch:"쿠팡", spec:"5입×5개 (25입) / ×6개 (30입)", total:"25,270 / 30,320원", unit:"1,011원", num:1011, badge:"캡처", status:"[이전 캡처 유지] 12/24 01:37 앱", url:"" },
       { cat:"온라인", ch:"쿠팡", spec:"5입 / 10입 (18%↓)", total:"5,700 / 11,400원", unit:"1,140원", num:1140, badge:"캡처", status:"[이전 캡처 유지] 12/24 01:37 앱", url:"" },
       { cat:"온라인", ch:"배민 B마트", spec:"오리지널 4입 (54%↓ 돈워리특가)", total:"4,560원 (배달팁 별도)", unit:"1,140원", num:1140, badge:"캡처", status:"[이전 캡처 유지] 12/24 09:46 메일", url:"" },
@@ -407,12 +407,15 @@ const DATA = {
     basePrice: 8000,
     baseLabel: "8,000원 대비",
     unitHeader: "박스당 단가",
-    noteHtml: "<strong>참고:</strong> 기준가 <strong>8,000원</strong>은 롯데마트 제타·이마트 에브리데이 1박스(15입) 가격입니다. 배민 B마트 <strong>밀크초코 1박스 5,990원(돈워리특가 25%↓ · 낱개 399원)</strong>은 쿠팡 6박스 대량구매(6,120원/박스)보다 저렴합니다. B마트 다크초코·저당 510ml는 각 <strong>6,990원(12%↓)</strong>. 에누리 1박스 갱신일 <strong>2026.12.24</strong>.",
+    noteHtml: "<strong>참고:</strong> 기준가 <strong>8,000원</strong>은 롯데마트 제타·이마트 에브리데이 1박스(15입) 가격입니다. 쿠팡 밀크초코는 <strong>2026-12-28 10:14 메일 캡처</strong>로 갱신했으며, <strong>2박스(6,845원/박스 · 42%↓)</strong>와 <strong>3박스(6,633원/박스 · 44%↓)</strong>가 이전(7,060원/박스)보다 내려갔고 <strong>저당 1박스(7,500원 · 6%↓)</strong>도 추가했습니다. 배민 B마트 <strong>밀크초코 1박스 5,990원(12/24 캡처 · 낱개 399원)</strong>이 최저. 에누리 1박스 갱신일 <strong>2026.12.24</strong>.",
     rows: [
-      { cat:"온라인", ch:"배민 B마트", spec:"밀크초코 1박스 (돈워리특가 25%↓)", total:"5,990원", unit:"5,990원", sub:"낱개 399원", num:5990, low:true, badge:"캡처", status:"09:46 압도적 최저", url:"" },
-      { cat:"온라인", ch:"쿠팡", spec:"6박스 (34ml×15입×6)", total:"36,720원 (무배)", unit:"6,120원", sub:"낱개 408원", num:6120, badge:"캡처", status:"02:12 로켓프레시", url:"" },
-      { cat:"온라인", ch:"쿠팡", spec:"4박스 / 5박스", total:"25,240 / 31,550원", unit:"6,310원", sub:"낱개 421원", num:6310, badge:"캡처", status:"02:12 로켓프레시", url:"" },
-      { cat:"온라인", ch:"쿠팡", spec:"1~3박스", total:"7,060 / 14,120 / 21,180원", unit:"7,060원", sub:"낱개 471원", num:7060, badge:"캡처", status:"02:12 로켓프레시", url:"" },
+      { cat:"온라인", ch:"배민 B마트", spec:"밀크초코 1박스 (돈워리특가 25%↓)", total:"5,990원", unit:"5,990원", sub:"낱개 399원", num:5990, low:true, badge:"캡처", status:"[이전 캡처 유지] 12/24 09:46", url:"" },
+      { cat:"온라인", ch:"쿠팡", spec:"6박스 (34ml×15입×6 · 23%↓)", total:"36,720원 (무배)", unit:"6,120원", sub:"낱개 408원", num:6120, badge:"캡처", status:"[메일 캡처] 12/28 10:14 앱", url:"" },
+      { cat:"온라인", ch:"쿠팡", spec:"4박스 (34ml×15입×4 · 47%↓)", total:"25,240원 (무배)", unit:"6,310원", sub:"낱개 421원", num:6310, badge:"캡처", status:"[메일 캡처] 12/28 10:14 앱", url:"" },
+      { cat:"온라인", ch:"쿠팡", spec:"3박스 (34ml×15입×3 · 44%↓)", total:"19,900원 (무배)", unit:"6,633원", sub:"낱개 442원", num:6633, badge:"캡처", status:"[메일 캡처] 12/28 10:14 앱", url:"" },
+      { cat:"온라인", ch:"쿠팡", spec:"2박스 (34ml×15입×2 · 42%↓)", total:"13,690원 (무배)", unit:"6,845원", sub:"낱개 456원", num:6845, badge:"캡처", status:"[메일 캡처] 12/28 10:14 앱", url:"" },
+      { cat:"온라인", ch:"쿠팡", spec:"1박스 (34ml×15입 · 11%↓)", total:"7,060원 (무배)", unit:"7,060원", sub:"낱개 471원", num:7060, badge:"캡처", status:"[메일 캡처] 12/28 10:14 앱", url:"" },
+      { cat:"온라인", ch:"쿠팡", spec:"저당 1박스 (34ml×15입 · 6%↓)", total:"7,500원 (무배)", unit:"7,500원", sub:"낱개 500원", num:7500, badge:"캡처", status:"[메일 캡처] 12/28 10:14 앱", url:"" },
       { cat:"온라인", ch:"SSG.COM", spec:"1박스 (배송 3,000 별도)", total:"10,200원 (상품 7,200)", unit:"10,200원", num:10200, status:"에누리 12/24 갱신", url:"https://price.enuri.com/catalog/10291167" },
       { cat:"온라인", ch:"11번가", spec:"1박스 (배송 3,000 별도)", total:"10,840원 (상품 7,840)", unit:"10,840원", num:10840, status:"에누리 12/24 갱신", url:"https://price.enuri.com/catalog/10291167" },
       { cat:"온라인", ch:"롯데ON", spec:"1박스 (배송 3,000 별도)", total:"13,070원 (상품 10,070)", unit:"13,070원", num:13070, status:"에누리 12/24 갱신", url:"https://price.enuri.com/catalog/10291167" },
@@ -432,12 +435,16 @@ const DATA = {
     basePrice: 6000,
     baseLabel: "6,000원 대비",
     unitHeader: "통당 단가",
-    noteHtml: "<strong>참고:</strong> <strong>위즐 솔티넛 카페 660ml</strong> 기준가는 <strong>6,000원</strong>입니다. 쿠팡·배민 B마트는 <strong>2026-12-24 02:36 사용자 앱 캡처</strong> 기준이며, 쿠팡 6개입(<strong>통당 4,437원 · -26.1%</strong>)이 최저가, B마트 1개 단품(<strong>4,800원 · -20.0%</strong>)이 단품 최저가입니다.",
+    noteHtml: "<strong>참고:</strong> <strong>위즐 660ml</strong> 기준가는 <strong>6,000원</strong>입니다. 2026-12-28 10:15 메일 캡처는 <strong>아몬드쿠키(CLUSTER 20)</strong> 기준이며, <strong>6개입 26,400원(통당 4,400원 · -26.7%)</strong>이 최저가입니다. 기존 <strong>솔티넛 카페</strong>는 12/24 캡처 유지(쿠팡 6입 4,437원/통, B마트 단품 4,800원).",
     rows: [
-      { cat:"온라인", ch:"쿠팡", spec:"660ml × 6개 (5,780원 절약)", total:"26,620원 (무배)", unit:"4,437원", num:4437, low:true, badge:"캡처", status:"02:36 로켓프레시 최저", url:"https://www.coupang.com/np/search?q=%EC%9C%84%EC%A6%90+%EC%86%94%ED%8B%B0%EB%84%9B+%EC%B9%B4%ED%8E%98" },
-      { cat:"온라인", ch:"쿠팡", spec:"660ml × 3개 (490원 절약)", total:"15,710원 (무배)", unit:"5,237원", num:5237, badge:"캡처", status:"02:36 로켓프레시", url:"" },
-      { cat:"온라인", ch:"쿠팡", spec:"660ml × 1개 / 2개", total:"5,400 / 10,800원", unit:"5,400원", sub:"10ml당 82원", num:5400, badge:"캡처", status:"02:36 로켓프레시", url:"" },
-      { cat:"온라인", ch:"배민 B마트", spec:"단품 660ml (20%↓)", total:"4,800원 (배달팁 별도)", unit:"4,800원", sub:"정가 6,000원", num:4800, low:true, badge:"캡처", status:"09:46 단품 최저", url:"" },
+      { cat:"온라인", ch:"쿠팡", spec:"[아몬드쿠키] 660ml × 6개 (6,000원 절약)", total:"26,400원 (무배)", unit:"4,400원", num:4400, low:true, badge:"캡처", status:"[메일 캡처] 12/28 10:15 앱", url:"https://www.coupang.com/np/search?q=%EC%9C%84%EC%A6%90+%EC%95%84%EB%AA%AC%EB%93%9C%EC%BF%A0%ED%82%A4" },
+      { cat:"온라인", ch:"쿠팡", spec:"[아몬드쿠키] 660ml × 3개 (810원 절약)", total:"15,390원 (무배)", unit:"5,130원", num:5130, badge:"캡처", status:"[메일 캡처] 12/28 10:15 앱", url:"" },
+      { cat:"온라인", ch:"쿠팡", spec:"[아몬드쿠키] 660ml × 2개 (330원 절약)", total:"10,470원 (무배)", unit:"5,235원", sub:"10ml당 79원", num:5235, badge:"캡처", status:"[메일 캡처] 12/28 10:15 앱", url:"" },
+      { cat:"온라인", ch:"쿠팡", spec:"[아몬드쿠키] 660ml × 1개", total:"5,400원 (1.5만↑ 무배)", unit:"5,400원", num:5400, badge:"캡처", status:"[메일 캡처] 12/28 10:15 앱", url:"" },
+      { cat:"온라인", ch:"쿠팡", spec:"[솔티넛 카페] 660ml × 6개 (5,780원 절약)", total:"26,620원 (무배)", unit:"4,437원", num:4437, badge:"캡처", status:"[이전 캡처 유지] 12/24 02:36", url:"https://www.coupang.com/np/search?q=%EC%9C%84%EC%A6%90+%EC%86%94%ED%8B%B0%EB%84%9B+%EC%B9%B4%ED%8E%98" },
+      { cat:"온라인", ch:"쿠팡", spec:"[솔티넛 카페] 660ml × 3개 (490원 절약)", total:"15,710원 (무배)", unit:"5,237원", num:5237, badge:"캡처", status:"[이전 캡처 유지] 12/24 02:36", url:"" },
+      { cat:"온라인", ch:"쿠팡", spec:"[솔티넛 카페] 660ml × 1개 / 2개", total:"5,400 / 10,800원", unit:"5,400원", sub:"10ml당 82원", num:5400, badge:"캡처", status:"[이전 캡처 유지] 12/24 02:36", url:"" },
+      { cat:"온라인", ch:"배민 B마트", spec:"[솔티넛 카페] 단품 660ml (20%↓)", total:"4,800원 (배달팁 별도)", unit:"4,800원", sub:"정가 6,000원", num:4800, badge:"캡처", status:"[이전 캡처 유지] 12/24 09:46", url:"" },
       { cat:"온라인", ch:"패션플러스", spec:"솔티넛 커피 6입 (쿠폰 5%↓)", total:"29,260원 (무배)", unit:"4,877원", num:4877, status:"12/24 공개 검색", url:"https://www.fashionplus.co.kr/goods/detail/446774030" },
       { cat:"온라인", ch:"옥션", spec:"솔티넛 카페 한박스 6입", total:"33,600원 (무배)", unit:"5,600원", num:5600, status:"옥션베스트 12/24", url:"https://corners.auction.co.kr/corner/CategoryBest.aspx?Category=64220000" },
       { cat:"온라인", ch:"G마켓", spec:"단독 최저 미노출 (혼합 구성만)", total:"-", unit:"확인 대기", num:null, badge:"09:00", status:"추가 확인 예정", url:"" },
