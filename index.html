@@ -449,7 +449,7 @@
 <div class="wrap">
   <header>
     <h1>🍦 아이스크림 채널별 가격</h1>
-    <div class="updated">2026-12-28 18:16 KST 기준 · 쿠팡 3행(캡처 2 · 다나와 1) · 배민 B마트 포함 · 자동 조회 공개 채널</div>
+    <div class="updated">2026-12-28 18:36 KST 기준 · 월드콘 · 티코 밀크초코 (쿠팡 · 배민 · GS더프레시 18:25~18:33 캡처 반영)</div>
   </header>
 
   <div class="summary-row" id="kpis"></div>
@@ -458,7 +458,6 @@
     <div class="tabs" id="productTabs">
       <button class="tab active" data-prod="worldcon">월드콘 바닐라</button>
       <button class="tab" data-prod="tico">티코 밀크초코</button>
-      <button class="tab" data-prod="weezle">위즐 솔티넛 카페</button>
     </div>
   </div>
 
@@ -510,7 +509,7 @@
     </div>
     <div class="trend-detail" id="trendDetail"></div>
     <div class="trend-scroll">
-      <svg class="trend-svg" id="trendSvg" viewBox="0 0 360 205" role="img" aria-label="일자별 가격 꺾은선 그래프"></svg>
+      <svg class="trend-svg" id="trendSvg" viewBox="0 0 360 265" role="img" aria-label="일자별 가격 꺾은선 그래프"></svg>
     </div>
     <div class="trend-hint" id="trendHint"></div>
   </section>
@@ -537,6 +536,7 @@ const DATA = {
       { cat:"시판-온라인", ch:"굿아이스크림", spec:"바닐라 24개 (2만원↑ 무배)", total:"24,900원 (무배)", unit:"1,038원", sub:"12개 1,383원", num:1038, status:"직접 조회 12/28", url:"https://m.g-ice.co.kr/product/detail.html?product_no=1549&cate_no=67&display_group=1" },
       { cat:"시판-온라인", ch:"핫아이스크림", spec:"12개 (배송비 3,500원 별도)", total:"14,400원 (+3,500원)", unit:"1,200원", sub:"배비포함 1,492원", num:1200, status:"직접 조회 12/28", url:"https://smartstore.naver.com/hoticecream/search?q=%EC%9B%94%EB%93%9C%EC%BD%98" },
       { cat:"할인점", ch:"롯데마트", spec:"제타 단품 160ml (10개 10%↓)", total:"1,400원", unit:"1,260원", sub:"단품 1,400원", num:1260, status:"직접 조회 12/28", url:"https://lottemartzetta.com/products/OS8801062623471/details" },
+      { cat:"SSM", ch:"GS더프레시", spec:"우리동네GS 픽업 (50%↓)", total:"1,400원 (정가 2,800)", unit:"1,400원", num:1400, status:"12/28 앱", url:"" },
       { cat:"SSM", ch:"이마트 에브리데이", spec:"픽업 5입 (40%↓ 구매 가능)", total:"6,000원 (5입)", unit:"1,200원", sub:"정가 2,000원", num:1200, status:"직접 조회 12/28", url:"https://emile.emarteveryday.co.kr/product/ProductView?skuCode=2000001518892&strCode=4006" },
       { cat:"CVS", ch:"CU", spec:"단품 정가 (12월 행사 없음)", total:"2,500원", unit:"2,500원", num:2500, status:"편픽 12/28", url:"https://convpick.kr/icecream/world-cone" },
       { cat:"CVS", ch:"GS25", spec:"단품 정가 (12월 행사 없음)", total:"2,500원", unit:"2,500원", num:2500, status:"편픽 12/28", url:"https://convpick.kr/icecream/world-cone" },
@@ -550,7 +550,7 @@ const DATA = {
     unitHeader: "박스당 단가",
     noteHtml: "<strong>기준 안내:</strong> 기준가 <strong>8,000원</strong>은 롯데마트 제타·이마트 에브리데이 1박스(15입) 기준입니다. <strong>티코 밀크초코</strong> 단일 SKU(저당 제외)이며, 쿠팡(6박스 · 1박스) · 배민 B마트(1박스)를 포함합니다. 핫아이스크림 배송비 3,500원 별도 · 에누리 1박스 갱신일 <strong>2026.12.24</strong>.",
     rows: [
-      { cat:"온라인", ch:"배민 B마트", spec:"밀크초코 1박스 (돈워리특가 25%↓)", total:"5,990원", unit:"5,990원", sub:"낱개 399원", num:5990, low:true, status:"12/24 앱", url:"" },
+      { cat:"온라인", ch:"배민 B마트", spec:"밀크초코 1박스 (돈워리특가 25%↓)", total:"5,990원 (정가 7,990)", unit:"5,990원", sub:"낱개 399원", num:5990, low:true, status:"12/28 앱", url:"" },
       { cat:"온라인", ch:"쿠팡", spec:"6박스 (34ml×15입×6 · 23%↓)", total:"36,720원 (무배)", unit:"6,120원", sub:"낱개 408원", num:6120, status:"12/28 앱", url:"" },
       { cat:"온라인", ch:"쿠팡", spec:"1박스 (34ml×15입 · 11%↓)", total:"7,060원 (무배)", unit:"7,060원", sub:"낱개 471원", num:7060, status:"12/28 앱", url:"" },
       { cat:"온라인", ch:"SSG.COM", spec:"1박스 (배송 3,000 별도)", total:"10,200원 (상품 7,200)", unit:"10,200원", num:10200, status:"에누리 12/24", url:"https://price.enuri.com/catalog/10291167" },
@@ -560,22 +560,8 @@ const DATA = {
       { cat:"시판-온라인", ch:"핫아이스크림", spec:"밀크초코 3개 (배송비 3,500원 별도)", total:"20,400원 (+3,500원)", unit:"6,800원", sub:"낱개 453원", num:6800, status:"직접 조회 12/28", url:"https://smartstore.naver.com/hoticecream/search?q=%ED%8B%B0%EC%BD%94" },
       { cat:"할인점", ch:"롯데마트", spec:"제타 510ml (10ml당 157원)", total:"8,000원", unit:"8,000원", sub:"낱개 533원", num:8000, status:"직접 조회 12/24", url:"https://lottemartzetta.com/products/OS8801062453672/details" },
       { cat:"할인점", ch:"이마트", spec:"이마트몰 1박스 (배송 3,000 별도)", total:"10,200원 (상품 7,200)", unit:"10,200원", num:10200, status:"에누리 12/24", url:"https://price.enuri.com/catalog/10291167" },
+      { cat:"SSM", ch:"GS더프레시", spec:"우리동네GS 픽업 510ml (39%↓)", total:"8,000원 (정가 13,200)", unit:"8,000원", sub:"낱개 533원", num:8000, status:"12/28 앱", url:"" },
       { cat:"SSM", ch:"이마트 에브리데이", spec:"픽업 510ml (10ml당 157원)", total:"8,000원", unit:"8,000원", sub:"낱개 533원", num:8000, status:"직접 조회 12/24", url:"https://emile.emarteveryday.co.kr/product/ProductView?skuCode=8801062453672&strCode=4006" }
-    ]
-  },
-  weezle: {
-    basePrice: 6000,
-    baseLabel: "6,000원 대비",
-    unitHeader: "통당 단가",
-    noteHtml: "<strong>기준 안내:</strong> <strong>위즐 솔티넛 카페 660ml</strong> 단일 SKU(기준가 <strong>6,000원</strong>)이며, 쿠팡(6개 · 1개) · 배민 B마트(단품)를 포함합니다. 핫아이스크림 배송비 3,500원 별도 · 굿아이스크림 2만 원↑ 무배.",
-    rows: [
-      { cat:"온라인", ch:"쿠팡", spec:"[솔티넛 카페] 660ml × 6개 (5,780원 절약)", total:"26,620원 (무배)", unit:"4,437원", num:4437, low:true, status:"12/24 앱", url:"https://www.coupang.com/np/search?q=%EC%9C%84%EC%A6%90+%EC%86%94%ED%8B%B0%EB%84%9B+%EC%B9%B4%ED%8E%98" },
-      { cat:"온라인", ch:"쿠팡", spec:"[솔티넛 카페] 660ml × 1개", total:"5,400원 (1.5만↑ 무배)", unit:"5,400원", sub:"10ml당 82원", num:5400, status:"12/24 앱", url:"" },
-      { cat:"온라인", ch:"배민 B마트", spec:"[솔티넛 카페] 단품 660ml (20%↓)", total:"4,800원 (배달팁 별도)", unit:"4,800원", sub:"정가 6,000원", num:4800, status:"12/24 앱", url:"" },
-      { cat:"온라인", ch:"패션플러스", spec:"솔티넛 커피 6입 (쿠폰 5%↓)", total:"29,260원 (무배)", unit:"4,877원", num:4877, status:"공개 검색 12/24", url:"https://www.fashionplus.co.kr/goods/detail/446774030" },
-      { cat:"온라인", ch:"옥션", spec:"솔티넛 카페 한박스 6입", total:"33,600원 (무배)", unit:"5,600원", num:5600, status:"옥션베스트 12/24", url:"https://corners.auction.co.kr/corner/CategoryBest.aspx?Category=64220000" },
-      { cat:"시판-온라인", ch:"굿아이스크림", spec:"[솔티넛 카페] 6개 한박스 (무배)", total:"30,600원 (무배)", unit:"5,100원", num:5100, status:"직접 조회 12/28", url:"https://m.g-ice.co.kr/product/search.html?banner_action=&keyword=%EC%9C%84%EC%A6%90" },
-      { cat:"시판-온라인", ch:"핫아이스크림", spec:"[솔티넛 카페] 3개 (배송비 3,500원 별도)", total:"16,800원 (+3,500원)", unit:"5,600원", sub:"배비포함 6,767원", num:5600, status:"직접 조회 12/28", url:"https://smartstore.naver.com/hoticecream/search?q=%EC%9C%84%EC%A6%90" }
     ]
   }
 };
@@ -587,21 +573,14 @@ const HISTORY = {
     { date:"12/25", min:960, avg:1264, note:"쿠팡 24입 NH농협카드(다나와 경유 960원)" },
     { date:"12/26", min:998, avg:1272, note:"쿠팡 15입(998원) · NH카드 할인 미노출" },
     { date:"12/27", min:998, avg:1272, note:"쿠팡 15입(998원) · SSG 북중미 쿠폰 해제" },
-    { date:"12/28", min:998, avg:1222, note:"쿠팡 15입(998원) · 쿠팡 3행/배민/시판-온라인 반영" }
+    { date:"12/28", min:998, avg:1234, note:"쿠팡 15입(998원) · GS더프레시(1,400원) · 시판-온라인 반영" }
   ],
   tico: [
     { date:"12/24", min:5990, avg:9260, note:"배민 B마트 밀크초코 1박스(5,990원)" },
     { date:"12/25", min:5990, avg:9260, note:"배민 B마트 12/24 캡처 유지(5,990원)" },
     { date:"12/26", min:5990, avg:9260, note:"배민 B마트 12/24 캡처 유지(5,990원)" },
     { date:"12/27", min:5990, avg:9260, note:"배민 B마트 12/24 캡처 유지(5,990원)" },
-    { date:"12/28", min:5990, avg:9036, note:"배민(5,990원) · 쿠팡 6박스(6,120원) · 핫아이스크림(6,800원)" }
-  ],
-  weezle: [
-    { date:"12/24", min:4437, avg:5023, note:"쿠팡 솔티넛 카페 6개(4,437원/통)" },
-    { date:"12/25", min:4437, avg:5023, note:"쿠팡 12/24 캡처 유지(4,437원/통)" },
-    { date:"12/26", min:4437, avg:5023, note:"쿠팡 12/24 캡처 유지(4,437원/통)" },
-    { date:"12/27", min:4437, avg:5023, note:"쿠팡 12/24 캡처 유지(4,437원/통)" },
-    { date:"12/28", min:4437, avg:5116, note:"쿠팡 6개(4,437원) · 시판-온라인(굿 5,100 · 핫 5,600)" }
+    { date:"12/28", min:5990, avg:8950, note:"배민(5,990원) · 쿠팡 6박스(6,120원) · GS더프레시(8,000원)" }
   ]
 };
 
@@ -716,53 +695,66 @@ function renderTrend() {
   `;
 
   const svg = document.getElementById("trendSvg");
-  const W = items.length > 14 ? Math.max(360, items.length * 28) : 360;
-  const H = 205;
-  const padL = 46, padR = 16, padT = 18, padB = 30;
+  const W = items.length > 14 ? Math.max(360, items.length * 42) : 360;
+  const H = 265;
+  const padL = 48, padR = 24, padT = 30, padB = 34;
   const plotW = W - padL - padR;
   const plotH = H - padT - padB;
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
   svg.style.minWidth = items.length > 14 ? `${W}px` : "100%";
 
-  const vals = items.flatMap(x => [x.min, x.avg]).concat([d.basePrice]);
-  const rawMin = Math.min(...vals);
-  const rawMax = Math.max(...vals);
-  const span = Math.max(rawMax - rawMin, d.basePrice * 0.15);
-  const yMin = Math.max(0, Math.floor((rawMin - span * 0.16) / 100) * 100);
-  const yMax = Math.ceil((rawMax + span * 0.16) / 100) * 100;
-  const ySpan = Math.max(yMax - yMin, 100);
+  const dataVals = items.flatMap(x => [x.min, x.avg]);
+  const rawMin = Math.min(...dataVals);
+  const rawMax = Math.max(...dataVals);
+  const stepUnit = d.basePrice >= 5000 ? 100 : 50;
+  const span = Math.max(rawMax - rawMin, stepUnit * 4);
+  const yMin = Math.max(0, Math.floor((rawMin - span * 0.25) / stepUnit) * stepUnit);
+  const yMax = Math.ceil((rawMax + span * 0.25) / stepUnit) * stepUnit;
+  const ySpan = Math.max(yMax - yMin, stepUnit * 2);
 
   const xAt = i => items.length === 1 ? padL + plotW / 2 : padL + (i / (items.length - 1)) * plotW;
   const yAt = v => padT + (1 - (v - yMin) / ySpan) * plotH;
 
-  const gridVals = [yMin, Math.round((yMin + yMax) / 2), yMax];
+  const gridVals = [
+    yMin,
+    Math.round((yMin + (yMax - yMin) * 0.33) / stepUnit) * stepUnit,
+    Math.round((yMin + (yMax - yMin) * 0.67) / stepUnit) * stepUnit,
+    yMax
+  ];
   const gridHtml = gridVals.map(v => {
     const y = yAt(v).toFixed(1);
     return `
-      <line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="currentColor" stroke-opacity="0.12" stroke-width="1"/>
-      <text x="${padL - 6}" y="${Number(y) + 4}" text-anchor="end" font-size="10.5" fill="currentColor" fill-opacity="0.55">${v.toLocaleString()}</text>
+      <line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="currentColor" stroke-opacity="0.11" stroke-width="1"/>
+      <text x="${padL - 6}" y="${Number(y) + 4}" text-anchor="end" font-size="10.5" fill="currentColor" fill-opacity="0.58">${v.toLocaleString()}</text>
     `;
   }).join("");
 
-  const baseY = yAt(d.basePrice).toFixed(1);
-  const baseLine = `<line x1="${padL}" y1="${baseY}" x2="${W - padR}" y2="${baseY}" stroke="currentColor" stroke-opacity="0.38" stroke-width="1.2" stroke-dasharray="4 4"/>`;
+  const showBase = d.basePrice >= yMin && d.basePrice <= yMax;
+  const baseY = showBase ? yAt(d.basePrice).toFixed(1) : null;
+  const baseLine = showBase
+    ? `<line x1="${padL}" y1="${baseY}" x2="${W - padR}" y2="${baseY}" stroke="currentColor" stroke-opacity="0.38" stroke-width="1.2" stroke-dasharray="4 4"/>`
+    : "";
 
   const minPts = items.map((x, i) => `${xAt(i).toFixed(1)},${yAt(x.min).toFixed(1)}`).join(" ");
   const avgPts = items.map((x, i) => `${xAt(i).toFixed(1)},${yAt(x.avg).toFixed(1)}`).join(" ");
 
   const labelStep = items.length <= 7 ? 1 : items.length <= 14 ? 2 : 5;
+  const showVals = items.length <= 14;
   const pointsHtml = items.map((x, i) => {
     const cx = xAt(i).toFixed(1);
-    const cyMin = yAt(x.min).toFixed(1);
-    const cyAvg = yAt(x.avg).toFixed(1);
+    const cyMin = yAt(x.min);
+    const cyAvg = yAt(x.avg);
     const isSel = i === selectedIdx;
     const showDate = (i % labelStep === 0) || (i === items.length - 1);
+    const showVal = showVals && (items.length <= 7 || i % 2 === 0 || i === items.length - 1 || isSel);
     return `
       ${isSel ? `<line x1="${cx}" y1="${padT}" x2="${cx}" y2="${H - padB}" stroke="currentColor" stroke-opacity="0.18" stroke-width="1.2"/>` : ""}
-      <circle cx="${cx}" cy="${cyAvg}" r="${isSel ? 5 : 3.5}" fill="#2563eb" stroke="var(--card)" stroke-width="1.5"/>
-      <circle cx="${cx}" cy="${cyMin}" r="${isSel ? 5.5 : 3.5}" fill="#e11d48" stroke="var(--card)" stroke-width="1.5"/>
+      <circle cx="${cx}" cy="${cyAvg.toFixed(1)}" r="${isSel ? 5.5 : 4}" fill="#2563eb" stroke="var(--card)" stroke-width="1.6"/>
+      <circle cx="${cx}" cy="${cyMin.toFixed(1)}" r="${isSel ? 5.5 : 4}" fill="#e11d48" stroke="var(--card)" stroke-width="1.6"/>
+      ${showVal ? `<text x="${cx}" y="${(cyAvg - 10).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#2563eb" style="paint-order:stroke;stroke:var(--card);stroke-width:3px;stroke-linejoin:round">${x.avg.toLocaleString()}</text>` : ""}
+      ${showVal ? `<text x="${cx}" y="${(cyMin + 17).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#e11d48" style="paint-order:stroke;stroke:var(--card);stroke-width:3px;stroke-linejoin:round">${x.min.toLocaleString()}</text>` : ""}
       ${showDate ? `<text x="${cx}" y="${H - 10}" text-anchor="middle" font-size="10.5" font-weight="${isSel ? 800 : 600}" fill="currentColor" fill-opacity="${isSel ? 0.95 : 0.6}">${x.date}</text>` : ""}
-      <rect x="${(Number(cx) - 18).toFixed(1)}" y="${padT}" width="36" height="${plotH + 22}" fill="transparent" data-idx="${i}" style="cursor:pointer"/>
+      <rect x="${(Number(cx) - 20).toFixed(1)}" y="${padT}" width="40" height="${plotH + 26}" fill="transparent" data-idx="${i}" style="cursor:pointer"/>
     `;
   }).join("");
 
