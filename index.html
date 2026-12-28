@@ -449,7 +449,7 @@
 <div class="wrap">
   <header>
     <h1>🍦 아이스크림 채널별 가격</h1>
-    <div class="updated">2026-12-28 18:44 KST 기준 · 월드콘 바닐라 · 티코 밀크초코 (프리미엄 초코 제외 · 배민 18:42 반영)</div>
+    <div class="updated">2026-12-28 19:37 KST 기준 · 월드콘 바닐라 · 티코 밀크초코 (시판-온라인 아이스크림365 추가)</div>
   </header>
 
   <div class="summary-row" id="kpis"></div>
@@ -533,6 +533,7 @@ const DATA = {
       { cat:"온라인", ch:"SSG.COM", spec:"신세계라이브 12입 (4%↓)", total:"18,910원 (무배)", unit:"1,576원", num:1576, status:"직접 조회 12/27", url:"https://www.ssg.com/search.ssg?query=%EC%9B%94%EB%93%9C%EC%BD%98+%EB%B0%94%EB%8B%90%EB%9D%BC+160ml" },
       { cat:"온라인", ch:"롯데ON", spec:"24입 (롯데카드 29,660원)", total:"29,840원 (무배)", unit:"1,243원", sub:"카드 1,236원", num:1243, status:"에누리 12/28", url:"https://price.enuri.com/catalog/30560643" },
       { cat:"시판-온라인", ch:"굿아이스크림", spec:"바닐라 24개 (2만원↑ 무배)", total:"24,900원 (무배)", unit:"1,038원", sub:"12개 1,383원", num:1038, status:"직접 조회 12/28", url:"https://m.g-ice.co.kr/product/detail.html?product_no=1549&cate_no=67&display_group=1" },
+      { cat:"시판-온라인", ch:"아이스크림365", spec:"바닐라 24개 (무료배송)", total:"27,800원 (무배)", unit:"1,158원", num:1158, status:"직접 조회 12/28", url:"https://smartstore.naver.com/js-ice/category/a1e43c3ea9534eb38a7b1bf88c60baf4?cp=1" },
       { cat:"시판-온라인", ch:"핫아이스크림", spec:"12개 (배송비 3,500원 별도)", total:"14,400원 (+3,500원)", unit:"1,200원", sub:"배비포함 1,492원", num:1200, status:"직접 조회 12/28", url:"https://smartstore.naver.com/hoticecream/search?q=%EC%9B%94%EB%93%9C%EC%BD%98" },
       { cat:"할인점", ch:"롯데마트", spec:"제타 단품 160ml (10개 10%↓)", total:"1,400원", unit:"1,260원", sub:"단품 1,400원", num:1260, status:"직접 조회 12/28", url:"https://lottemartzetta.com/products/OS8801062623471/details" },
       { cat:"SSM", ch:"GS더프레시", spec:"우리동네GS 픽업 (50%↓)", total:"1,400원 (정가 2,800)", unit:"1,400원", num:1400, status:"12/28 앱", url:"" },
@@ -556,6 +557,7 @@ const DATA = {
       { cat:"온라인", ch:"11번가", spec:"1박스 (배송 3,000 별도)", total:"10,840원 (상품 7,840)", unit:"10,840원", num:10840, status:"에누리 12/24", url:"https://price.enuri.com/catalog/10291167" },
       { cat:"온라인", ch:"롯데ON", spec:"1박스 (배송 3,000 별도)", total:"13,070원 (상품 10,070)", unit:"13,070원", num:13070, status:"에누리 12/24", url:"https://price.enuri.com/catalog/10291167" },
       { cat:"온라인", ch:"G마켓", spec:"1박스 (배송 3,000 별도)", total:"13,120원 (상품 10,120)", unit:"13,120원", num:13120, status:"에누리 12/24", url:"https://price.enuri.com/catalog/10291167" },
+      { cat:"시판-온라인", ch:"아이스크림365", spec:"밀크초코 6개 (무료배송)", total:"38,000원 (무배)", unit:"6,333원", sub:"낱개 422원", num:6333, status:"직접 조회 12/28", url:"https://smartstore.naver.com/js-ice" },
       { cat:"시판-온라인", ch:"핫아이스크림", spec:"밀크초코 3개 (배송비 3,500원 별도)", total:"20,400원 (+3,500원)", unit:"6,800원", sub:"낱개 453원", num:6800, status:"직접 조회 12/28", url:"https://smartstore.naver.com/hoticecream/search?q=%ED%8B%B0%EC%BD%94" },
       { cat:"할인점", ch:"롯데마트", spec:"제타 510ml (10ml당 157원)", total:"8,000원", unit:"8,000원", sub:"낱개 533원", num:8000, status:"직접 조회 12/24", url:"https://lottemartzetta.com/products/OS8801062453672/details" },
       { cat:"할인점", ch:"이마트", spec:"이마트몰 1박스 (배송 3,000 별도)", total:"10,200원 (상품 7,200)", unit:"10,200원", num:10200, status:"에누리 12/24", url:"https://price.enuri.com/catalog/10291167" },
@@ -572,14 +574,14 @@ const HISTORY = {
     { date:"12/25", min:960, avg:1264, note:"쿠팡 24입 NH농협카드(다나와 경유 960원)" },
     { date:"12/26", min:998, avg:1272, note:"쿠팡 15입(998원) · NH카드 할인 미노출" },
     { date:"12/27", min:998, avg:1272, note:"쿠팡 15입(998원) · SSG 북중미 쿠폰 해제" },
-    { date:"12/28", min:998, avg:1186, note:"쿠팡 15입(998원) · 배민 오리지널(일시품절) · 프리미엄 초코 제외" }
+    { date:"12/28", min:998, avg:1184, note:"쿠팡 15입(998원) · 아이스크림365 추가(1,158원)" }
   ],
   tico: [
     { date:"12/24", min:5990, avg:9260, note:"배민 B마트 밀크초코 1박스(5,990원)" },
     { date:"12/25", min:5990, avg:9260, note:"배민 B마트 12/24 캡처 유지(5,990원)" },
     { date:"12/26", min:5990, avg:9260, note:"배민 B마트 12/24 캡처 유지(5,990원)" },
     { date:"12/27", min:5990, avg:9260, note:"배민 B마트 12/24 캡처 유지(5,990원)" },
-    { date:"12/28", min:5990, avg:8950, note:"배민(5,990원) · 쿠팡 6박스(6,120원) · GS더프레시(8,000원)" }
+    { date:"12/28", min:5990, avg:8749, note:"배민(5,990원) · 쿠팡 6박스(6,120원) · 아이스크림365(6,333원)" }
   ]
 };
 
